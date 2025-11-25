@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Gestão de Cursos Avaliáveis - EVG / IMPARH</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --cor-prioritaria: #F15A22;
+      --cor-secundaria: #009889;
+      --cor-detalhe: #00A0DC;
+      --cor-texto-primaria: #325565;
+      --cor-texto-secundaria: #414042;
+      --cor-fundo: #FFE6CB;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--cor-fundo);
+      color: var(--cor-texto-primaria);
+    }
+
+    header {
+      background: #ffffff;
+      border-bottom: 4px solid var(--cor-prioritaria);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 16px;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-area img {
+      height: 52px;
+      width: auto;
+    }
+
+    .logo-area .titles {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .titles span {
+      font-size: 0.8rem;
+      color: var(--cor-texto-secundaria);
+    }
+
+    .titles h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: var(--cor-texto-primaria);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 20px auto 32px;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 16px 18px 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      margin-bottom: 20px;
+      border-top: 4px solid var(--cor-prioritaria);
+    }
+
+    .card h2 {
+      margin-top: 0;
+      font-size: 1.1rem;
+      color: var(--cor-texto-primaria);
+    }
+
+    .card h3 {
+      margin: 12px 0 6px;
+      font-size: 0.98rem;
+      color: var(--cor-texto-primaria);
+    }
+
+    .description {
+      font-size: 0.88rem;
+      color: var(--cor-texto-secundaria);
+      margin-bottom: 12px;
+    }
+
+    form {
+      display: grid;
+      gap: 12px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .field {
+      flex: 1 1 220px;
+      min-width: 220px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--cor-texto-secundaria);
+    }
+
+    input[type="text"],
+    input[type="date"],
+    select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 5px;
+      border: 1px solid #d0d0d0;
+      font-size: 0.9rem;
+      color: var(--cor-texto-primaria);
+    }
+
+    .hint {
+      font-size: 0.78rem;
+      color: #7a7a7a;
+      margin-top: 2px;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    button {
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .btn-primary {
+      background: var(--cor-prioritaria);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--cor-texto-primaria);
+      border: 1px solid #cccccc;
+    }
+
+    .btn-danger {
+      background: #b3261e;
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--cor-detalhe);
+      color: var(--cor-detalhe);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      margin-top: 8px;
+    }
+
+    th, td {
+      padding: 8px 6px;
+      border-bottom: 1px solid #e0e0e0;
+      text-align: left;
+    }
+
+    th {
+      background: rgba(0, 152, 137, 0.1);
+      color: var(--cor-texto-secundaria);
+    }
+
+    tbody tr:nth-child(even) {
+      background: #fafafa;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+    }
+
+    .tag-ativo {
+      background: rgba(0, 152, 137, 0.12);
+      color: var(--cor-secundaria);
+    }
+
+    .tag-inativo {
+      background: rgba(65,64,66,0.08);
+      color: var(--cor-texto-secundaria);
+    }
+
+    .empty-state {
+      font-size: 0.85rem;
+      color: #777;
+      margin-top: 6px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(0,160,220,0.08);
+      color: var(--cor-detalhe);
+      margin-top: 4px;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .dash-card {
+      background: rgba(255,230,203,0.6);
+      border-radius: 8px;
+      padding: 10px 12px;
+      border: 1px solid rgba(0,0,0,0.04);
+    }
+
+    .dash-label {
+      font-size: 0.8rem;
+      color: var(--cor-texto-secundaria);
+      margin-bottom: 4px;
+    }
+
+    .dash-value {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--cor-prioritaria);
+    }
+
+    .dash-sub {
+      font-size: 0.8rem;
+      color: #777;
+    }
+
+    .chart-block {
+      margin-top: 14px;
+    }
+
+    .chart-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--cor-texto-primaria);
+      margin-bottom: 4px;
+    }
+
+    .chart-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+      font-size: 0.8rem;
+      color: var(--cor-texto-secundaria);
+    }
+
+    .chart-label {
+      min-width: 150px;
+    }
+
+    .chart-bar-container {
+      flex: 1;
+      background: rgba(65,64,66,0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      height: 12px;
+    }
+
+    .chart-bar {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--cor-secundaria), var(--cor-detalhe));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .chart-value {
+      min-width: 32px;
+      text-align: right;
+      font-size: 0.8rem;
+    }
+
+    .small-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      margin-top: 6px;
+    }
+
+    .small-table th,
+    .small-table td {
+      padding: 4px 4px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .small-table th {
+      background: rgba(0,152,137,0.12);
+    }
+
+    .export-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      justify-content: flex-end;
+    }
+
+    @media (max-width: 700px) {
+      header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo-area">
+      <img src="https://i.postimg.cc/c1DK63yx/logo_imparh_removebg_preview.png" alt="Logo IMPARH" />
+      <div class="titles">
+        <span>Instituto Municipal de Desenvolvimento de Recursos Humanos</span>
+        <h1>Gestão de Cursos Avaliáveis – Escola de Governo</h1>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- CADASTRO DE CURSOS -->
+    <section class="card">
+      <h2>Cadastro e manutenção da lista de cursos avaliáveis</h2>
+      <p class="description">
+        Nesta página, a equipe interna da Escola de Governo registra os cursos que serão avaliados
+        60–90 dias após a conclusão. Os dados desta lista abastecerão o formulário de avaliação do servidor.
+      </p>
+
+      <form id="form-curso">
+        <div class="field-group">
+          <div class="field">
+            <label for="nome-curso">Nome do curso</label>
+            <input type="text" id="nome-curso" name="nomeCurso" required />
+          </div>
+          <div class="field">
+            <label for="codigo-curso">Código / Identificador interno</label>
+            <input type="text" id="codigo-curso" name="codigoCurso" placeholder="Ex.: EVG-2025-001" />
+            <div class="hint">Opcional, mas útil para cruzamento com outras bases (Moodle, atas, etc.).</div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="field">
+            <label for="orgao-parceiro">Órgão / Escola parceira</label>
+            <input type="text" id="orgao-parceiro" name="orgaoParceiro" placeholder="Ex.: ESPFOR, AMSEC..." />
+          </div>
+          <div class="field">
+            <label for="modalidade">Modalidade</label>
+            <select id="modalidade" name="modalidade">
+              <option value="">Selecione...</option>
+              <option>Presencial</option>
+              <option>Remoto síncrono</option>
+              <option>EaD assíncrono</option>
+              <option>Híbrido</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="field">
+            <label for="data-conclusao">Data de conclusão da turma</label>
+            <input type="date" id="data-conclusao" name="dataConclusao" required />
+          </div>
+          <div class="field">
+            <label for="status-curso">Status</label>
+            <select id="status-curso" name="statusCurso">
+              <option value="ativo">Ativo para avaliação</option>
+              <option value="inativo">Inativo / Arquivado</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="reset" class="btn-secondary">Limpar campos</button>
+          <button type="submit" class="btn-primary">Salvar curso</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- LISTA DE CURSOS -->
+    <section class="card">
+      <h2>Lista de cursos cadastrados</h2>
+      <p class="description">
+        Estes cursos aparecerão como opções no formulário de avaliação do servidor.
+        No futuro, esta tabela será alimentada e lida diretamente do Firestore (já configurado).
+      </p>
+
+      <span class="pill">Status ativo = visível na página de avaliação</span>
+
+      <div id="lista-cursos-container">
+        <p class="empty-state" id="empty-state">
+          Nenhum curso cadastrado no momento. Utilize o formulário acima para incluir o primeiro curso.
+        </p>
+
+        <table id="tabela-cursos" style="display:none;">
+          <thead>
+            <tr>
+              <th>Curso</th>
+              <th>Código</th>
+              <th>Órgão / Parceiro</th>
+              <th>Modalidade</th>
+              <th>Data de conclusão</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-cursos">
+            <!-- Linhas via JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- DASHBOARD DE RESULTADOS -->
+    <section class="card">
+      <h2>Análise de resultados das avaliações</h2>
+      <p class="description">
+        Este painel sintetiza os principais indicadores das avaliações respondidas pelos servidores após 60–90 dias da conclusão dos cursos.
+        Os dados já vêm do Firestore e podem ser exportados para uso em BI (Power BI / Looker).
+      </p>
+
+      <!-- PANORAMA GERAL -->
+      <h3>Panorama geral</h3>
+
+      <div class="dashboard-grid">
+        <div class="dash-card">
+          <div class="dash-label">Total de avaliações recebidas</div>
+          <div class="dash-value" id="total-avaliacoes">0</div>
+          <div class="dash-sub">Quantidade total de formulários enviados pelos servidores.</div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-label">Média de utilidade percebida</div>
+          <div class="dash-value" id="media-utilidade">0</div>
+          <div class="dash-sub">Escala de 0 a 10 para todos os cursos.</div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-label">Média de recomendação</div>
+          <div class="dash-value" id="media-recomendacao">0</div>
+          <div class="dash-sub">Nível médio de recomendação do curso a colegas (0 a 10).</div>
+        </div>
+      </div>
+
+      <div class="chart-block">
+        <div class="chart-title">Distribuição da frequência de aplicação no trabalho (geral)</div>
+        <div id="chart-frequencia">
+          <!-- Linhas via JS -->
+        </div>
+      </div>
+
+      <div class="chart-block">
+        <div class="chart-title">Cursos com maior percepção de utilidade (ranking geral)</div>
+        <table class="small-table" id="tabela-top-cursos">
+          <thead>
+            <tr>
+              <th>Curso</th>
+              <th>Avaliações</th>
+              <th>Média de utilidade</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Linhas via JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ANÁLISE POR CURSO -->
+      <hr />
+      <h3>Análise por curso</h3>
+      <p class="description">
+        Selecione um curso para visualizar indicadores específicos e exportar os resultados detalhados das avaliações.
+      </p>
+
+      <div class="field-group">
+        <div class="field">
+          <label for="filtro-curso-analise">Curso</label>
+          <select id="filtro-curso-analise">
+            <option value="">Selecione um curso...</option>
+            <!-- Opções preenchidas via JS com base nas avaliações -->
+          </select>
+          <div class="hint">A lista inclui apenas cursos que já receberam ao menos uma avaliação.</div>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="dash-card">
+          <div class="dash-label">Avaliações para o curso selecionado</div>
+          <div class="dash-value" id="curso-total-avaliacoes">0</div>
+          <div class="dash-sub">Quantidade de respostas recebidas.</div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-label">Média de utilidade (curso)</div>
+          <div class="dash-value" id="curso-media-utilidade">0</div>
+          <div class="dash-sub">Escala de 0 a 10.</div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-label">Média de recomendação (curso)</div>
+          <div class="dash-value" id="curso-media-recomendacao">0</div>
+          <div class="dash-sub">Nível de recomendação (0 a 10).</div>
+        </div>
+      </div>
+
+      <div class="chart-block">
+        <div class="chart-title">Frequência de aplicação no trabalho (curso selecionado)</div>
+        <div id="curso-chart-frequencia">
+          <p class="empty-state">Selecione um curso para visualizar a distribuição.</p>
+        </div>
+      </div>
+
+      <div class="chart-block">
+        <div class="chart-title">Respostas detalhadas (curso selecionado)</div>
+        <table class="small-table" id="curso-tabela-respostas">
+          <thead>
+            <tr>
+              <th>Órgão / Unidade</th>
+              <th>Cargo</th>
+              <th>Oportunidade de aplicar</th>
+              <th>Freq. aplicação</th>
+              <th>Utilidade</th>
+              <th>Impacto no desempenho</th>
+              <th>Recomendação</th>
+              <th>Alinhamento</th>
+              <th>Compartilhamento</th>
+              <th>Apoio da chefia</th>
+              <th>Percepção da carga horária</th>
+              <th>Barreiras para aplicar</th>
+              <th>Exemplo de aplicação</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td colspan="13">Selecione um curso para visualizar as respostas.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="export-actions">
+        <button type="button" class="btn-outline" id="btn-exportar-curso">
+          Exportar avaliações do curso selecionado (CSV)
+        </button>
+        <button type="button" class="btn-outline" id="btn-exportar-tudo">
+          Exportar todas as avaliações (CSV)
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      getDocs,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      doc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBOXC49y173ylYEWMsANyx7OavKstMBL3k",
+      authDomain: "avaliacao-de-cursos.firebaseapp.com",
+      projectId: "avaliacao-de-cursos",
+      storageBucket: "avaliacao-de-cursos.firebasestorage.app",
+      messagingSenderId: "359295933498",
+      appId: "1:359295933498:web:1e9a2e1847a1602ab86903"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const formCurso = document.getElementById('form-curso');
+    const tbodyCursos = document.getElementById('tbody-cursos');
+    const tabelaCursos = document.getElementById('tabela-cursos');
+    const emptyState = document.getElementById('empty-state');
+
+    const totalAvaliacoesSpan = document.getElementById('total-avaliacoes');
+    const mediaUtilidadeSpan = document.getElementById('media-utilidade');
+    const mediaRecomendacaoSpan = document.getElementById('media-recomendacao');
+    const chartFrequenciaDiv = document.getElementById('chart-frequencia');
+    const tabelaTopCursosBody = document.getElementById('tabela-top-cursos').querySelector('tbody');
+
+    const filtroCursoAnaliseSelect = document.getElementById('filtro-curso-analise');
+    const cursoTotalAvaliacoesSpan = document.getElementById('curso-total-avaliacoes');
+    const cursoMediaUtilidadeSpan = document.getElementById('curso-media-utilidade');
+    const cursoMediaRecomendacaoSpan = document.getElementById('curso-media-recomendacao');
+    const cursoChartFrequenciaDiv = document.getElementById('curso-chart-frequencia');
+    const cursoTabelaRespostasBody = document.getElementById('curso-tabela-respostas').querySelector('tbody');
+
+    const btnExportarTudo = document.getElementById('btn-exportar-tudo');
+    const btnExportarCurso = document.getElementById('btn-exportar-curso');
+
+    let cursosCache = [];
+    let avaliacoesCache = [];
+    let cursoEditandoId = null;
+
+    async function carregarCursosFirestore() {
+      try {
+        const snapshot = await getDocs(collection(db, 'cursos_avaliaveis'));
+        cursosCache = [];
+        snapshot.forEach(docSnap => {
+          cursosCache.push({ id: docSnap.id, ...docSnap.data() });
+        });
+        atualizarTabelaCursos();
+      } catch (err) {
+        console.error('Erro ao carregar cursos:', err);
+        alert('Não foi possível carregar os cursos. Verifique a conexão.');
+      }
+    }
+
+    async function carregarAvaliacoesFirestore() {
+      try {
+        const snapshot = await getDocs(collection(db, 'avaliacoes_servidor'));
+        avaliacoesCache = [];
+        snapshot.forEach(docSnap => {
+          avaliacoesCache.push({ id: docSnap.id, ...docSnap.data() });
+        });
+        atualizarDashboard();
+      } catch (err) {
+        console.error('Erro ao carregar avaliações:', err);
+        alert('Não foi possível carregar as avaliações.');
+      }
+    }
+
+    function atualizarTabelaCursos() {
+      tbodyCursos.innerHTML = '';
+
+      if (!cursosCache.length) {
+        tabelaCursos.style.display = 'none';
+        emptyState.style.display = 'block';
+        return;
+      }
+
+      tabelaCursos.style.display = 'table';
+      emptyState.style.display = 'none';
+
+      cursosCache.forEach((curso, index) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${curso.nomeCurso || '-'}</td>
+          <td>${curso.codigoCurso || '-'}</td>
+          <td>${curso.orgaoParceiro || '-'}</td>
+          <td>${curso.modalidade || '-'}</td>
+          <td>${curso.dataConclusao || '-'}</td>
+          <td>
+            <span class="tag ${curso.statusCurso === 'ativo' ? 'tag-ativo' : 'tag-inativo'}">
+              ${curso.statusCurso === 'ativo' ? 'Ativo' : 'Inativo'}
+            </span>
+          </td>
+          <td>
+            <button type="button" class="btn-secondary" onclick="editarCurso(${index})">Editar</button>
+            <button type="button" class="btn-danger" onclick="excluirCurso(${index})">Excluir</button>
+          </td>
+        `;
+        tbodyCursos.appendChild(tr);
+      });
+    }
+
+    formCurso.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const formData = new FormData(formCurso);
+      const dados = Object.fromEntries(formData.entries());
+
+      if (!dados.statusCurso) {
+        dados.statusCurso = 'ativo';
+      }
+
+      dados.updatedAt = serverTimestamp();
+      if (!cursoEditandoId) {
+        dados.createdAt = serverTimestamp();
+      }
+
+      try {
+        if (cursoEditandoId) {
+          await updateDoc(doc(db, 'cursos_avaliaveis', cursoEditandoId), dados);
+          cursoEditandoId = null;
+        } else {
+          await addDoc(collection(db, 'cursos_avaliaveis'), dados);
+        }
+
+        formCurso.reset();
+        await carregarCursosFirestore();
+        await carregarAvaliacoesFirestore();
+      } catch (err) {
+        console.error('Erro ao salvar curso:', err);
+        alert('Não foi possível salvar o curso. Verifique a conexão.');
+      }
+    });
+
+    window.editarCurso = async function(index) {
+      const curso = cursosCache[index];
+      if (!curso) return;
+
+      document.getElementById('nome-curso').value = curso.nomeCurso || '';
+      document.getElementById('codigo-curso').value = curso.codigoCurso || '';
+      document.getElementById('orgao-parceiro').value = curso.orgaoParceiro || '';
+      document.getElementById('modalidade').value = curso.modalidade || '';
+      document.getElementById('data-conclusao').value = curso.dataConclusao || '';
+      document.getElementById('status-curso').value = curso.statusCurso || 'ativo';
+
+      cursoEditandoId = curso.id;
+    };
+
+    window.excluirCurso = async function(index) {
+      const curso = cursosCache[index];
+      if (!curso) return;
+
+      if (!confirm(`Confirma a exclusão do curso "${curso.nomeCurso}"?`)) {
+        return;
+      }
+
+      try {
+        await deleteDoc(doc(db, 'cursos_avaliaveis', curso.id));
+        await carregarCursosFirestore();
+        await carregarAvaliacoesFirestore();
+      } catch (err) {
+        console.error('Erro ao excluir curso:', err);
+        alert('Não foi possível excluir o curso.');
+      }
+    };
+
+    // DASHBOARD GERAL
+    function atualizarDashboard() {
+      const avaliacoes = avaliacoesCache;
+      const total = avaliacoes.length;
+      totalAvaliacoesSpan.textContent = total;
+
+      if (!total) {
+        mediaUtilidadeSpan.textContent = '0';
+        mediaRecomendacaoSpan.textContent = '0';
+        chartFrequenciaDiv.innerHTML = '<p class="empty-state">Ainda não há avaliações registradas.</p>';
+        tabelaTopCursosBody.innerHTML = '';
+        preencherFiltroCursoAnalise({});
+        atualizarAnaliseCurso();
+        return;
+      }
+
+      let somaUtilidade = 0;
+      let contUtilidade = 0;
+      let somaRecomendacao = 0;
+      let contRecomendacao = 0;
+      const freqAplicacao = {};
+      const porCurso = {};
+      const mapaCursos = {};
+
+      avaliacoes.forEach(av => {
+        const util = parseFloat(av.utilidade);
+        if (!isNaN(util)) {
+          somaUtilidade += util;
+          contUtilidade++;
+        }
+        const rec = parseFloat(av.recomendacao);
+        if (!isNaN(rec)) {
+          somaRecomendacao += rec;
+          contRecomendacao++;
+        }
+
+        const freq = av.frequenciaAplicacao || 'Não informado';
+        freqAplicacao[freq] = (freqAplicacao[freq] || 0) + 1;
+
+        const cursoId = av.cursoId || 'sem_id';
+        const cursoNome = av.cursoNome || av.cursoId || 'Curso não identificado';
+        mapaCursos[cursoId] = cursoNome;
+
+        if (!porCurso[cursoId]) {
+          porCurso[cursoId] = {
+            cursoId,
+            nomeCurso: cursoNome,
+            total: 0,
+            somaUtilidade: 0,
+            contUtilidade: 0
+          };
+        }
+        porCurso[cursoId].total += 1;
+        if (!isNaN(util)) {
+          porCurso[cursoId].somaUtilidade += util;
+          porCurso[cursoId].contUtilidade += 1;
+        }
+      });
+
+      const mediaUtilidade = contUtilidade ? (somaUtilidade / contUtilidade) : 0;
+      const mediaRecomendacao = contRecomendacao ? (somaRecomendacao / contRecomendacao) : 0;
+
+      mediaUtilidadeSpan.textContent = mediaUtilidade.toFixed(1);
+      mediaRecomendacaoSpan.textContent = mediaRecomendacao.toFixed(1);
+
+      // Distribuição frequência (geral)
+      chartFrequenciaDiv.innerHTML = '';
+      const maxFreq = Math.max(...Object.values(freqAplicacao));
+      const categoriasOrdenadas = [
+        'Nunca',
+        'Raramente',
+        'Algumas vezes por mês',
+        'Algumas vezes por semana',
+        'Todos os dias'
+      ];
+      categoriasOrdenadas.forEach(cat => {
+        const valor = freqAplicacao[cat] || 0;
+        const linha = document.createElement('div');
+        linha.className = 'chart-row';
+        const label = document.createElement('div');
+        label.className = 'chart-label';
+        label.textContent = cat;
+        const barContainer = document.createElement('div');
+        barContainer.className = 'chart-bar-container';
+        const bar = document.createElement('div');
+        bar.className = 'chart-bar';
+        const width = maxFreq ? (valor / maxFreq) * 100 : 0;
+        bar.style.width = width + '%';
+        barContainer.appendChild(bar);
+        const valDiv = document.createElement('div');
+        valDiv.className = 'chart-value';
+        valDiv.textContent = valor;
+        linha.appendChild(label);
+        linha.appendChild(barContainer);
+        linha.appendChild(valDiv);
+        chartFrequenciaDiv.appendChild(linha);
+      });
+
+      // Top cursos por média de utilidade
+      const cursosArray = Object.values(porCurso)
+        .filter(c => c.contUtilidade > 0)
+        .map(c => ({
+          ...c,
+          mediaUtilidade: c.somaUtilidade / c.contUtilidade
+        }))
+        .sort((a, b) => b.mediaUtilidade - a.mediaUtilidade)
+        .slice(0, 5);
+
+      tabelaTopCursosBody.innerHTML = '';
+      if (!cursosArray.length) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td colspan="3">Ainda não há dados suficientes para ranquear cursos.</td>`;
+        tabelaTopCursosBody.appendChild(tr);
+      } else {
+        cursosArray.forEach(curso => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>${curso.nomeCurso}</td>
+            <td>${curso.total}</td>
+            <td>${curso.mediaUtilidade.toFixed(1)}</td>
+          `;
+          tabelaTopCursosBody.appendChild(tr);
+        });
+      }
+
+      preencherFiltroCursoAnalise(mapaCursos);
+      atualizarAnaliseCurso();
+    }
+
+    function preencherFiltroCursoAnalise(mapaCursos) {
+      filtroCursoAnaliseSelect.innerHTML = '<option value="">Selecione um curso...</option>';
+
+      const entries = Object.entries(mapaCursos || {});
+      entries.sort((a, b) => a[1].localeCompare(b[1]));
+
+      entries.forEach(([id, nome]) => {
+        const opt = document.createElement('option');
+        opt.value = id;
+        opt.textContent = nome;
+        filtroCursoAnaliseSelect.appendChild(opt);
+      });
+    }
+
+    function atualizarAnaliseCurso() {
+      const cursoId = filtroCursoAnaliseSelect.value;
+      const avaliacoes = avaliacoesCache;
+
+      if (!cursoId) {
+        cursoTotalAvaliacoesSpan.textContent = '0';
+        cursoMediaUtilidadeSpan.textContent = '0';
+        cursoMediaRecomendacaoSpan.textContent = '0';
+        cursoChartFrequenciaDiv.innerHTML = '<p class="empty-state">Selecione um curso para visualizar a distribuição.</p>';
+        cursoTabelaRespostasBody.innerHTML = '<tr><td colspan="13">Selecione um curso para visualizar as respostas.</td></tr>';
+        return;
+      }
+
+      const filtradas = avaliacoes.filter(av => (av.cursoId || '') === cursoId);
+
+      cursoTotalAvaliacoesSpan.textContent = filtradas.length;
+
+      if (!filtradas.length) {
+        cursoMediaUtilidadeSpan.textContent = '0';
+        cursoMediaRecomendacaoSpan.textContent = '0';
+        cursoChartFrequenciaDiv.innerHTML = '<p class="empty-state">Não há avaliações para este curso.</p>';
+        cursoTabelaRespostasBody.innerHTML = '<tr><td colspan="13">Não há respostas registradas para este curso.</td></tr>';
+        return;
+      }
+
+      let somaUtil = 0, contUtil = 0;
+      let somaRec = 0, contRec = 0;
+      const freqAplicacao = {};
+
+      filtradas.forEach(av => {
+        const util = parseFloat(av.utilidade);
+        if (!isNaN(util)) { somaUtil += util; contUtil++; }
+        const rec = parseFloat(av.recomendacao);
+        if (!isNaN(rec)) { somaRec += rec; contRec++; }
+
+        const freq = av.frequenciaAplicacao || 'Não informado';
+        freqAplicacao[freq] = (freqAplicacao[freq] || 0) + 1;
+      });
+
+      const mediaUtil = contUtil ? (somaUtil / contUtil) : 0;
+      const mediaRec = contRec ? (somaRec / contRec) : 0;
+
+      cursoMediaUtilidadeSpan.textContent = mediaUtil.toFixed(1);
+      cursoMediaRecomendacaoSpan.textContent = mediaRec.toFixed(1);
+
+      // Gráfico de frequência por curso
+      cursoChartFrequenciaDiv.innerHTML = '';
+      const maxFreq = Math.max(...Object.values(freqAplicacao));
+      const categoriasOrdenadas = [
+        'Nunca',
+        'Raramente',
+        'Algumas vezes por mês',
+        'Algumas vezes por semana',
+        'Todos os dias'
+      ];
+      categoriasOrdenadas.forEach(cat => {
+        const valor = freqAplicacao[cat] || 0;
+        const linha = document.createElement('div');
+        linha.className = 'chart-row';
+        const label = document.createElement('div');
+        label.className = 'chart-label';
+        label.textContent = cat;
+        const barContainer = document.createElement('div');
+        barContainer.className = 'chart-bar-container';
+        const bar = document.createElement('div');
+        bar.className = 'chart-bar';
+        const width = maxFreq ? (valor / maxFreq) * 100 : 0;
+        bar.style.width = width + '%';
+        barContainer.appendChild(bar);
+        const valDiv = document.createElement('div');
+        valDiv.className = 'chart-value';
+        valDiv.textContent = valor;
+        linha.appendChild(label);
+        linha.appendChild(barContainer);
+        linha.appendChild(valDiv);
+        cursoChartFrequenciaDiv.appendChild(linha);
+      });
+
+      // Tabela de respostas por curso
+      cursoTabelaRespostasBody.innerHTML = '';
+      filtradas.forEach(av => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${av.orgao || '-'}</td>
+          <td>${av.cargo || '-'}</td>
+          <td>${av.oportunidadeAplicacao || '-'}</td>
+          <td>${av.frequenciaAplicacao || '-'}</td>
+          <td>${av.utilidade ?? '-'}</td>
+          <td>${av.impactoDesempenho ?? '-'}</td>
+          <td>${av.recomendacao ?? '-'}</td>
+          <td>${av.alinhamento || '-'}</td>
+          <td>${av.compartilhouConhecimento || '-'}</td>
+          <td>${av.apoioChefia ?? '-'}</td>
+          <td>${av.percepcaoCargaHoraria || '-'}</td>
+          <td>${av.barreirasAplicacao || '-'}</td>
+          <td>${av.exemploAplicacao || '-'}</td>
+        `;
+        cursoTabelaRespostasBody.appendChild(tr);
+      });
+    }
+
+    // EXPORTAÇÃO CSV
+    function gerarCSV(avaliacoes, nomeArquivo) {
+      if (!avaliacoes.length) {
+        alert('Não há avaliações para exportar.');
+        return;
+      }
+
+      const headers = [
+        'cursoId',
+        'cursoNome',
+        'cursoCodigo',
+        'dataConclusao',
+        'orgao',
+        'nomeServidor',
+        'cargo',
+        'frequenciaAplicacao',
+        'oportunidadeAplicacao',
+        'utilidade',
+        'impactoDesempenho',
+        'recomendacao',
+        'alinhamento',
+        'compartilhouConhecimento',
+        'apoioChefia',
+        'percepcaoCargaHoraria',
+        'barreirasAplicacao',
+        'exemploAplicacao',
+        'timestamp'
+      ];
+
+      const linhas = avaliacoes.map(av => [
+        av.cursoId || '',
+        av.cursoNome || '',
+        av.cursoCodigo || '',
+        av.dataConclusao || '',
+        av.orgao || '',
+        av.nomeServidor || '',
+        av.cargo || '',
+        av.frequenciaAplicacao || '',
+        av.oportunidadeAplicacao || '',
+        av.utilidade ?? '',
+        av.impactoDesempenho ?? '',
+        av.recomendacao ?? '',
+        av.alinhamento || '',
+        av.compartilhouConhecimento || '',
+        av.apoioChefia ?? '',
+        av.percepcaoCargaHoraria || '',
+        (av.barreirasAplicacao || '').replace(/\r?\n/g, ' '),
+        (av.exemploAplicacao || '').replace(/\r?\n/g, ' '),
+        av.timestamp && av.timestamp.toDate ? av.timestamp.toDate().toISOString() : (av.timestamp || '')
+      ]);
+
+      let csv = headers.join(';') + '\r\n';
+      linhas.forEach(l => {
+        csv += l.map(v => `"${(v + '').replace(/"/g, '""')}"`).join(';') + '\r\n';
+      });
+
+      const blob = new Blob(["\uFEFF" + csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = nomeArquivo;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    btnExportarTudo.addEventListener('click', () => {
+      const avaliacoes = avaliacoesCache;
+      if (!avaliacoes.length) {
+        alert('Ainda não há avaliações registradas para exportar.');
+        return;
+      }
+      gerarCSV(avaliacoes, 'avaliacoes_servidor_todas.csv');
+    });
+
+    btnExportarCurso.addEventListener('click', () => {
+      const cursoId = filtroCursoAnaliseSelect.value;
+      if (!cursoId) {
+        alert('Selecione um curso para exportar as avaliações.');
+        return;
+      }
+      const avaliacoes = avaliacoesCache.filter(av => (av.cursoId || '') === cursoId);
+      if (!avaliacoes.length) {
+        alert('Não há avaliações para o curso selecionado.');
+        return;
+      }
+      const nomeCurso = avaliacoes[0].cursoNome || cursoId;
+      const nomeArquivo = `avaliacoes_${nomeCurso.replace(/[^a-z0-9-_]+/gi, '_')}.csv`;
+      gerarCSV(avaliacoes, nomeArquivo);
+    });
+
+    filtroCursoAnaliseSelect.addEventListener('change', atualizarAnaliseCurso);
+
+    async function init() {
+      await carregarCursosFirestore();
+      await carregarAvaliacoesFirestore();
+    }
+
+    init();
+  </script>
+</body>
+</html>

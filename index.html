@@ -419,7 +419,6 @@
       <h2>Lista de cursos cadastrados</h2>
       <p class="description">
         Estes cursos aparecerão como opções no formulário de avaliação do servidor.
-        No futuro, esta tabela será alimentada e lida diretamente do Firestore (já configurado).
       </p>
 
       <span class="pill">Status ativo = visível na página de avaliação</span>
@@ -550,7 +549,6 @@
             <tr>
               <th>Órgão / Unidade</th>
               <th>Cargo</th>
-              <th>Oportunidade de aplicar</th>
               <th>Freq. aplicação</th>
               <th>Utilidade</th>
               <th>Impacto no desempenho</th>
@@ -561,6 +559,7 @@
               <th>Percepção da carga horária</th>
               <th>Barreiras para aplicar</th>
               <th>Exemplo de aplicação</th>
+              <th>Impacto para a população de Fortaleza</th>
             </tr>
           </thead>
           <tbody>
@@ -986,7 +985,6 @@
         tr.innerHTML = `
           <td>${av.orgao || '-'}</td>
           <td>${av.cargo || '-'}</td>
-          <td>${av.oportunidadeAplicacao || '-'}</td>
           <td>${av.frequenciaAplicacao || '-'}</td>
           <td>${av.utilidade ?? '-'}</td>
           <td>${av.impactoDesempenho ?? '-'}</td>
@@ -997,6 +995,7 @@
           <td>${av.percepcaoCargaHoraria || '-'}</td>
           <td>${av.barreirasAplicacao || '-'}</td>
           <td>${av.exemploAplicacao || '-'}</td>
+          <td>${av.impactoPopulacao || '-'}</td>
         `;
         cursoTabelaRespostasBody.appendChild(tr);
       });
@@ -1018,7 +1017,6 @@
         'nomeServidor',
         'cargo',
         'frequenciaAplicacao',
-        'oportunidadeAplicacao',
         'utilidade',
         'impactoDesempenho',
         'recomendacao',
@@ -1028,6 +1026,7 @@
         'percepcaoCargaHoraria',
         'barreirasAplicacao',
         'exemploAplicacao',
+        'impactoPopulacao',
         'timestamp'
       ];
 
@@ -1040,7 +1039,6 @@
         av.nomeServidor || '',
         av.cargo || '',
         av.frequenciaAplicacao || '',
-        av.oportunidadeAplicacao || '',
         av.utilidade ?? '',
         av.impactoDesempenho ?? '',
         av.recomendacao ?? '',
@@ -1050,6 +1048,7 @@
         av.percepcaoCargaHoraria || '',
         (av.barreirasAplicacao || '').replace(/\r?\n/g, ' '),
         (av.exemploAplicacao || '').replace(/\r?\n/g, ' '),
+        (av.impactoPopulacao || '').replace(/\r?\n/g, ' '),
         av.timestamp && av.timestamp.toDate ? av.timestamp.toDate().toISOString() : (av.timestamp || '')
       ]);
 
